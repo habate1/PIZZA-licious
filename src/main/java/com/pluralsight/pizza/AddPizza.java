@@ -1,9 +1,9 @@
-package com.pluralsight;
+package com.pluralsight.pizza;
 
 import java.util.Scanner;
 
 public class AddPizza {
-    public static void main(String[] args) {
+    public static void show(String[] args) {
         Scanner myScanner = new Scanner(System.in);
         System.out.println("===Welcome to Pizza-licious===");
         System.out.println("===MENU===");
@@ -68,5 +68,25 @@ public class AddPizza {
                 "1 - Drinks\n" +
                 "2 - Garlic Knots");
         int otherOption = myScanner.nextInt();
+    }
+
+    public static void addDrinks() {
+        Scanner myScanner = new Scanner(System.in);
+        System.out.println("What Size Small Medium Large\n" +
+                " 2.00 2.50 3.00");
+        String sizeOption = myScanner.nextLine();
+        System.out.println("DRINKS" +
+                "1 - Water" +
+                "2 - Coke" +
+                "3 - Dr. Pepper" +
+                "4 - Lemonade");
+        int drinkOption = myScanner.nextInt();
+
+    }
+
+    public static void addGarlicKnots() {
+        Scanner myScanner = new Scanner(System.in);
+        System.out.println("Would you like to add Garlic Knots? Y or N");
+        String addOption = myScanner.nextLine();
     }
 }

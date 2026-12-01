@@ -1,5 +1,7 @@
 package com.pluralsight;
 
+import com.pluralsight.order.OrderScreen;
+
 import java.util.Scanner;
 
 public class PizzaApp {
@@ -16,7 +18,7 @@ public class PizzaApp {
                 order = false;
             }
             else if (newOrder == 1) {
-                OrderScreen.main(args);
+                OrderScreen.show(args);
             }
             else {
                 System.out.println("Invalid option");
