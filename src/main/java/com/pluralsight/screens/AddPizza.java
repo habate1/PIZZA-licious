@@ -1,24 +1,21 @@
-package com.pluralsight.pizza;
+package com.pluralsight.screens;
 
 import java.util.Scanner;
 
 public class AddPizza {
-    public static void show(String[] args) {
-        Scanner myScanner = new Scanner(System.in);
+    public static void show(Scanner myScanner) {
         System.out.println("===Welcome to Pizza-licious===");
         System.out.println("===MENU===");
-        System.out.println("Personal 8\",\n" +
-                "Medium 12\", \n" +
-                "Large 16" +
-                "");
+        System.out.println("1 - Personal 8\",\n" +
+                "2 - Medium 12\", \n" +
+                "3 - Large 16");
         int pizzaSize = myScanner.nextInt();
         System.out.println("CRUST\n" +
                 "1 - thin\n" +
                 "2 - regular\n" +
                 "3 - thick\n" +
                 "4 - cauliflorwer\n" +
-                "5 - stuffed\n" +
-                "");
+                "5 - stuffed\n");
         int crustOption = myScanner.nextInt();
         System.out.println("TOPPINGS\n" +
                 "Meats\n" +
@@ -68,25 +65,5 @@ public class AddPizza {
                 "1 - Drinks\n" +
                 "2 - Garlic Knots");
         int otherOption = myScanner.nextInt();
-    }
-
-    public static void addDrinks() {
-        Scanner myScanner = new Scanner(System.in);
-        System.out.println("What Size Small Medium Large\n" +
-                " 2.00 2.50 3.00");
-        String sizeOption = myScanner.nextLine();
-        System.out.println("DRINKS" +
-                "1 - Water" +
-                "2 - Coke" +
-                "3 - Dr. Pepper" +
-                "4 - Lemonade");
-        int drinkOption = myScanner.nextInt();
-
-    }
-
-    public static void addGarlicKnots() {
-        Scanner myScanner = new Scanner(System.in);
-        System.out.println("Would you like to add Garlic Knots? Y or N");
-        String addOption = myScanner.nextLine();
     }
 }
