@@ -19,7 +19,7 @@ public class Drink implements MenuItem{
         return flavor;
     }
 
-    // Price is calculated from the size, not stored.
+    // Price is calculated from the size
     // The enum reuses PERSONAL/MEDIUM/LARGE to mean Small/Medium/Large for drinks.
     @Override
     public double getPrice() {
@@ -27,9 +27,8 @@ public class Drink implements MenuItem{
             case PERSONAL -> 2.00;
             case MEDIUM -> 2.50;
             case LARGE -> 3.00;
-            default -> 0.0;
         };
-        }
+    }
 
     // Text shown on the order summary and receipt
     @Override
