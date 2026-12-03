@@ -1,7 +1,5 @@
 package com.pluralsight.models;
 
-import java.math.BigDecimal;
-
 public class GarlicKnots implements MenuItem {
 
     //getDescription() returns something like "Garlic Knots"
@@ -18,7 +16,8 @@ public class GarlicKnots implements MenuItem {
     }
 
     @Override
-    public void getDescription() {
+    public String getDescription() {
 
+        return null;
     }
 }

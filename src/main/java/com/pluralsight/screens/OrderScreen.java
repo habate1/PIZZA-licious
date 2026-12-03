@@ -1,14 +1,14 @@
 package com.pluralsight.screens;
 
-import com.pluralsight.PizzaApp;
+import com.pluralsight.models.Order;
 
 import java.util.Scanner;
 
 public class OrderScreen {
-    public static void show(Scanner myScanner) {
+    public static void show(Scanner myScanner, Order order) {
         boolean running = true;
         while (running) {
-            System.out.println("o 1) Add Pizza\n" +
+            System.out.println("1) Add Pizza\n" +
                     "2) Add Drink\n" +
                     "3) Add Garlic Knots\n" +
                     "4) Checkout\n" +
@@ -18,7 +18,7 @@ public class OrderScreen {
                 case 1 -> AddPizza.show(myScanner);
                 case 2 -> AddDrink.addDrinks(myScanner);
                 case 3 -> AddGarlicKnots.addGarlicKnots(myScanner);
-                case 4 -> System.out.println("Checkout coming soon");
+                case 4 -> Checkout.show(myScanner, order);
                 case 0 -> {
                     System.out.println("Order Cancelled.");
                     running = false;

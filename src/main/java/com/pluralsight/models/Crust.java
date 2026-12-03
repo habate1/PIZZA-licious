@@ -14,6 +14,10 @@ public class Crust implements MenuItem{
         this.cauliflower = cauliflower;
         this.stuffed = stuffed;
     }
+    public Crust(String thin, boolean stuffed) {
+        this.thin = thin;
+        this.stuffed = stuffed;
+    }
 
     public String getThin() {
         return thin;
@@ -41,7 +45,8 @@ public class Crust implements MenuItem{
     }
 
     @Override
-    public void getDescription() {
+    public String getDescription() {
 
+        return null;
     }
 }

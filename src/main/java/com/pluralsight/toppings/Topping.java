@@ -3,8 +3,8 @@ package com.pluralsight.toppings;
 import com.pluralsight.models.Size;
 
 public abstract class Topping {
-    private String name;
-    private boolean isExtra;
+    private final String name;
+    private final boolean isExtra;
 
     public Topping(String name, boolean isExtra) {
         this.name = name;

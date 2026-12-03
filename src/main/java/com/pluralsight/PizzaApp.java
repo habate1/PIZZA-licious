@@ -1,11 +1,18 @@
 package com.pluralsight;
 
+import com.pluralsight.models.Crust;
+import com.pluralsight.models.Order;
+import com.pluralsight.models.Pizza;
+import com.pluralsight.models.Size;
 import com.pluralsight.screens.OrderScreen;
+import com.pluralsight.toppings.Cheese;
+import com.pluralsight.toppings.Meat;
 
 import java.util.Scanner;
 
 public class PizzaApp {
     public static void main(String[] args) {
+
         Scanner myScanner = new Scanner(System.in);
         boolean running = true;
         while (running) {
@@ -17,7 +24,8 @@ public class PizzaApp {
                 running = false;
             }
             else if (newOrder == 1) {
-                OrderScreen.show(myScanner);
+                Order order = new Order();
+                OrderScreen.show(myScanner, order);
             }
             else {
                 System.out.println("Invalid option");

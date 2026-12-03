@@ -2,6 +2,7 @@ package com.pluralsight.models;
 
 import com.pluralsight.toppings.Topping;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Pizza implements MenuItem{
@@ -16,6 +17,7 @@ public class Pizza implements MenuItem{
     public Pizza(Size size, Crust crust) {
         this.size = size;
         this.crust = crust;
+        this.toppings = new ArrayList<>();
     }
 
     List<Topping> toppings;
@@ -45,7 +47,8 @@ public class Pizza implements MenuItem{
     }
 
     @Override
-    public void getDescription() {
+    public String getDescription() {
 
+        return null;
     }
 }
