@@ -1,5 +1,9 @@
 package com.pluralsight.models;
 
+import com.pluralsight.toppings.Topping;
+
+import java.util.List;
+
 public class Pizza implements MenuItem{
     /*
     Fields: List<Topping> toppings (create the list in the constructor)
@@ -14,29 +18,30 @@ public class Pizza implements MenuItem{
         this.crust = crust;
     }
 
-    //public static void addTopping(Topping t) {
+    List<Topping> toppings;
 
-    //}
+    public void addTopping(Topping t) {
+        this.toppings.add(t);
+    }
 
 
     public void setSize(Size size) {
         this.size = size;
     }
 
-    //List<Topping> toppingList;
     @Override
     public double getPrice() {
         // base price by size (8.50 / 12.00 / 16.50) plus each topping's getPrice(size)
-        if (size.equals("S")) {
-            return 8.50;
-
-        } else if (size.equals("M")) {
-            return 12.00;
-
-        } else {
-            return 16.50;
-
+        double base;
+        switch (size) {
+            case PERSONAL -> base = 8.50;
+            case MEDIUM -> base = 12.00;
+            default -> base = 16.50;
         }
+        for (Topping t : toppings) {
+            base += t.getPrice(size);
+        }
+        return base;
     }
 
     @Override
