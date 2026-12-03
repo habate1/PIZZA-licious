@@ -17,6 +17,7 @@ public class Order {
     public void add(MenuItem item) {
         items.add(item);
     }
+
     public double getTotal() {
         double total = 0;
         for (MenuItem item : items) {
@@ -24,15 +25,26 @@ public class Order {
         }
         return total;
     }
-    public void getSummary() {
+    public String getSummary() {
+        StringBuilder summary = new StringBuilder();
 
+        for (MenuItem item : items) {
+            summary.append(item.getDescription())
+                    .append(" - $")
+                    .append(String.format("%.2f", item.getPrice()))
+                    .append("\n");
+        }
+
+        summary.append("Total: $").append(String.format("%.2f", getTotal()));
+        return summary.toString();
     }
     public void hasPizza() {
 
     }
     // optional
-    public void isEmpty() {
+    public boolean isEmpty() {
 
+        return false;
     }
     // optional
     public void getItems() {
