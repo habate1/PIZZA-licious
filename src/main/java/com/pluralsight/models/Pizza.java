@@ -18,6 +18,15 @@ public class Pizza implements MenuItem{
         this.toppings = new ArrayList<>();
     }
 
+
+    private String name = "Custom";
+
+    // constructor for signature pizzas
+    public Pizza(String name, Size size, Crust crust) {
+        this(size, crust);   // reuses the first constructor
+        this.name = name;
+    }
+
     // adds toppings - meat, cheese, reg topping, or sauce
     public void addTopping(Topping t) {
         this.toppings.add(t);
@@ -48,7 +57,9 @@ public class Pizza implements MenuItem{
     @Override
     public String getDescription() {
         StringBuilder sb = new StringBuilder();
-        sb.append(size).append(" pizza, ").append(crust.getDescription());
+        // name of pizza in front now
+        sb.append(name).append(": ").append(size).append(" pizza, ").append(crust.getDescription());
+        //sb.append(size).append(" pizza, ").append(crust.getDescription());
         for (Topping t : toppings) {
             sb.append("\n   - ").append(t.getName());
         }
