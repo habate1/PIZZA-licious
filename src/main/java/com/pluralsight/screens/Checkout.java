@@ -12,11 +12,9 @@ public class Checkout {
             return false;
         }
 
+        System.out.println("===CHECK OUT===");
         System.out.println(order.getSummary());
         System.out.printf("Total: $%.2f%n", order.getTotal());
-        System.out.println("===CHECK OUT===");
-
-
 
         return true;
     }
