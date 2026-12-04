@@ -44,6 +44,7 @@ public class AddPizza {
                 return;
             }
         }
+        // ask user if they want stuffed crust
         System.out.println("Would you like stuffed crust?\n" +
                 "1 - Yes\n" +
                 "2 - No");
@@ -53,122 +54,69 @@ public class AddPizza {
         Crust crustType = new Crust(crust, stuffed);
         Pizza pizza = new Pizza(size, crustType);
 
-        System.out.println("TOPPINGS\n" +
-                "Meats\n" +
-                "1 - pepperoni\n" +
-                "2 - sausage\n" +
-                "3 - ham\n" +
-                "4 - bacon\n" +
-                "5 - chicken\n" +
-                "6 - meatball\n" +
-                "7 - No Meat/Skip");
-        int meatOption = myScanner.nextInt();
-        String meat = "";
-        switch (meatOption) {
-            case 1 -> meat = "pepperoni";
-            case 2 -> meat = "sausage";
-            case 3 -> meat = "ham";
-            case 4 -> meat = "bacon";
-            case 5 -> meat = "chicken";
-            case 6 -> meat = "meatball";
-            case 7 -> { }   // skip
-            default -> System.out.println("Invalid meat, skipping.");
-        }
-        pizza.addTopping(new Meat(meat, false));
-        System.out.println("TOPPINGS" +
-                "Cheese\n" +
-                "1 - mozzarella\n" +
-                "2 - parmesan\n" +
-                "3 - ricotta\n" +
-                "4 - goat cheese\n" +
-                "5 - feta\n");
-        int cheeseOptions = myScanner.nextInt();
-        String cheese = "";
-        switch (cheeseOptions) {
-            case 1 -> cheese = "mozzarella";
-            case 2 -> cheese = "parmesan";
-            case 3 -> cheese = "ricotta";
-            case 4 -> cheese = "goat cheese";
-            case 5 -> cheese = "feta";
-            case 0 -> { }
-            default -> {
-                System.out.println("Invalid size.");
-                return;
-            }
-        }
-        pizza.addTopping(new Cheese(cheese, false));
+        // add toppings
 
-        System.out.println("TOPPINGS" +
-                "Regular Toppings\n" +
-                "1 - onions\n" +
-                "2 - mushrooms\n" +
-                "3 - bell peppers\n" +
-                "4 - olives\n" +
-                "5 - tomatoes\n" +
-                "6 - spinach\n" +
-                "7 - basil\n" +
-                "8 - pineapple\n" +
-                "9 - anchovies");
-        int toppingOption = myScanner.nextInt();
-        String topping = "";
-        switch (toppingOption) {
-            case 1 -> topping = "onion";
-            case 2 -> topping = "mushroom";
-            case 3 -> topping = "bell peppers";
-            case 4 -> topping = "olives";
-            case 5 -> topping = "tomatoes";
-            case 6 -> topping = "spinach";
-            case 7 -> topping = "basil";
-            case 8 -> topping = "pineapple";
-            case 9 -> topping = "anchovies";
-            case 0 -> { }
-            default -> {
-                System.out.println("Invalid size.");
-                return;
-            }
-        }
-        pizza.addTopping(new RegularTopping(topping, false));
+        addToppings(myScanner, pizza, "Select a meat:",
+                new String[]{"pepperoni", "sausage", "ham", "bacon", "chicken", "meatball"}, "meat");
 
+        addToppings(myScanner, pizza, "Select a cheese:",
+                new String[]{"mozzarella", "parmesan", "ricotta", "goat cheese", "feta"}, "cheese");
 
-        System.out.println("Sauces\n" +
-                "1 - marinara\n" +
-                "2 - alfredo\n" +
-                "3 - pesto\n" +
-                "4 - bbq\n" +
-                "5 - buffalo\n" +
-                "6 - olive oil");
-        int sauceOption = myScanner.nextInt();
-        String sauce = "";
-        switch (sauceOption) {
-            case 1 -> sauce = "marinara";
-            case 2 -> sauce = "alfredo";
-            case 3 -> sauce = "pesto";
-            case 4 -> sauce = "bbq";
-            case 5 -> sauce = "buffalo";
-            case 6 -> sauce = "olive oil";
-            case 0 -> { }
-            default -> System.out.println("Invalid sauce, skipping.");
-        }
-        if (sauce != null) {
-            pizza.addTopping(new Sauce(sauce, false));
-        }
-        System.out.println("Sides\n" +
-                "1 - red pepper\n" +
-                "2 - parmesan\n" +
-                "3 - Skip\n");
-        int sideOption = myScanner.nextInt();
-        String side = null;
-        switch (sideOption) {
-            case 1 -> side = "red pepper";
-            case 2 -> side = "parmesan";
-            case 3 -> { }
-            default -> {
-                System.out.println("Invalid size.");
-                return;
-            }
-        }
-        pizza.addTopping(new Side(side, false));
+        addToppings(myScanner, pizza, "Select a regular topping:",
+                new String[]{"onions", "mushrooms", "bell peppers", "olives", "tomatoes",
+                        "spinach", "basil", "pineapple", "anchovies"}, "regular");
+
+        addToppings(myScanner, pizza, "Select a sauce:",
+                new String[]{"marinara", "alfredo", "pesto", "bbq", "buffalo", "olive oil"}, "sauce");
+
+        addToppings(myScanner, pizza, "Select a side:",
+                new String[]{"red pepper", "parmesan"}, "side");
+
+        order.add(pizza);
+        System.out.println("Pizza added.");
+
         order.add(pizza);
         System.out.println("pizza added");
+    }
+    // The loop. Keeps asking for toppings in one category until the customer picks 0.
+    private static void addToppings(Scanner myScanner, Pizza pizza,
+                                    String title, String[] options, String type) {
+        while (true) {
+            // Print the menu from the array (1, 2, 3...)
+            System.out.println(title);
+            for (int i = 0; i < options.length; i++) {
+                System.out.println((i + 1) + " - " + options[i]);
+            }
+            System.out.println("0 - Done / Skip");
+
+            int choice = myScanner.nextInt();
+
+            if (choice == 0) {
+                return;   // leaves the loop, moves on to the next category
+            }
+            if (choice < 1 || choice > options.length) {
+                System.out.println("Invalid option, try again.");
+                continue; // asks again
+            }
+
+            String name = options[choice - 1];
+
+            // Only meat and cheese can be extra (they cost more)
+            boolean extra = false;
+            if (type.equals("meat") || type.equals("cheese")) {
+                System.out.println("Extra " + name + "? 1 - Yes, 2 - No");
+                extra = (myScanner.nextInt() == 1);
+            }
+
+            // Build the right kind of topping and add it
+            switch (type) {
+                case "meat" -> pizza.addTopping(new Meat(name, extra));
+                case "cheese" -> pizza.addTopping(new Cheese(name, extra));
+                case "regular" -> pizza.addTopping(new RegularTopping(name, extra));
+                case "sauce" -> pizza.addTopping(new Sauce(name, extra));
+                case "side" -> pizza.addTopping(new Side(name, extra));
+            }
+            System.out.println(name + " added.");
+        }
     }
 }
