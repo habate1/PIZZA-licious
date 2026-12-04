@@ -36,6 +36,6 @@ public class ReceiptWriter {
             System.out.println("Could not save the receipt: " + e.getMessage());
         }
         // check if receipt folder has been created
-        System.out.println("Saving to: " + file.getAbsolutePath());
+        //System.out.println("Saving to: " + file.getAbsolutePath());
     }
 }
