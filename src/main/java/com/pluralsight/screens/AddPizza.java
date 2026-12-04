@@ -157,7 +157,7 @@ public class AddPizza {
                 "2 - parmesan\n" +
                 "3 - Skip\n");
         int sideOption = myScanner.nextInt();
-        String side;
+        String side = null;
         switch (sideOption) {
             case 1 -> side = "red pepper";
             case 2 -> side = "parmesan";
@@ -167,6 +167,7 @@ public class AddPizza {
                 return;
             }
         }
+        pizza.addTopping(new Side(side, false));
         order.add(pizza);
         System.out.println("pizza added");
     }
