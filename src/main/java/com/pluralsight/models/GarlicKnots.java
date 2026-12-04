@@ -5,8 +5,11 @@ public class GarlicKnots implements MenuItem {
     double price;
 
     // constructor saves the quantity from the AddGarlicKnots screen
-    public GarlicKnots() {
+    public GarlicKnots(int quantity) {
         this.quantity = quantity;
+    }
+    public GarlicKnots() {
+        this(1);
     }
 
     // price = 1.50 per order of knots * the quantity

@@ -8,6 +8,7 @@ import java.util.Scanner;
 public class AddGarlicKnots {
     public static void show(Scanner myScanner, Order order) {
         System.out.println("Would you like to add Garlic Knots? Y or N");
+        myScanner.nextLine();
         String addOption = myScanner.nextLine();
 
         if (addOption.equalsIgnoreCase("Y")) {
