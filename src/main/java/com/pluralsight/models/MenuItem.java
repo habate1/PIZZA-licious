@@ -2,9 +2,6 @@ package com.pluralsight.models;
 
 public interface MenuItem {
 
-    //BigDecimal price = null;
-    //String description = "";
-
-    double getPrice();
-    String getDescription();
+    double getPrice(); // cost of item
+    String getDescription(); // text shown on the order summary & receipt
 }

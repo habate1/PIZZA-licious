@@ -4,20 +4,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Order {
-    /*
-    Fields: List<MenuItem> items (starts empty)
-    add(MenuItem item)
-    getTotal(): loop over the items and add up getPrice()
-    getSummary(): build a String with each item's description and price, plus the total
-    hasPizza() or similar, for the "0 pizzas means you need knots or a drink" rule (later)
-    Optional: isEmpty() or getItems()
-     */
-    List<MenuItem> items = new ArrayList<>();
+    private List<MenuItem> items = new ArrayList<>();
 
     public void add(MenuItem item) {
         items.add(item);
     }
 
+    // Loops over all items and adds up total price
     public double getTotal() {
         double total = 0;
         for (MenuItem item : items) {
@@ -25,6 +18,8 @@ public class Order {
         }
         return total;
     }
+    // Builds the text shown at checkout and saved to the receipt file:
+    // one line per item, then the total
     public String getSummary() {
         StringBuilder summary = new StringBuilder();
 
@@ -38,17 +33,25 @@ public class Order {
         summary.append("Total: $").append(String.format("%.2f", getTotal()));
         return summary.toString();
     }
-    public void hasPizza() {
 
-    }
-    // optional
-    public boolean isEmpty() {
-
+    // returns true if the order has at least one pizza
+    public boolean hasPizza() {
+        for (MenuItem item : items) {
+            if (item instanceof Pizza) {
+                return true;
+            }
+        }
         return false;
     }
-    // optional
-    public void getItems() {
 
+    // to  block empty orders in checkout
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+
+    // lets other classes read the items
+    public List<MenuItem> getItems() {
+        return items;
     }
 
 }

@@ -1,44 +1,24 @@
 package com.pluralsight.models;
 
 public class Crust implements MenuItem{
-    /*
-    Optional later: make type an enum like you did with Size.
-     */
-    String thin, regular, thick, cauliflower;
-    boolean stuffed;
 
-    public Crust(String thin, String regular, String thick, String cauliflower, boolean stuffed) {
-        this.thin = thin;
-        this.regular = regular;
-        this.thick = thick;
-        this.cauliflower = cauliflower;
+    private String type; // thin, regular, thick, or cauliflower
+    private boolean stuffed;
+
+    // constructor saves the crust type and stuffed choice from AddPizza screen
+    public Crust(String type, boolean stuffed) {
+        this.type = type;
         this.stuffed = stuffed;
-    }
-    public Crust(String thin, boolean stuffed) {
-        this.thin = thin;
-        this.stuffed = stuffed;
-    }
-
-    public String getThin() {
-        return thin;
-    }
-
-    public String getRegular() {
-        return regular;
-    }
-
-    public String getThick() {
-        return thick;
-    }
-
-    public String getCauliflower() {
-        return cauliflower;
     }
 
     public boolean isStuffed() {
         return stuffed;
     }
 
+    // getters
+    public String getType() {
+        return type;
+    }
     @Override
     public double getPrice() {
         return 0;
@@ -46,7 +26,9 @@ public class Crust implements MenuItem{
 
     @Override
     public String getDescription() {
-
-        return null;
+        if (stuffed) {
+            return type + " stuffed crust";
+        }
+        return type + " crust";
     }
 }
