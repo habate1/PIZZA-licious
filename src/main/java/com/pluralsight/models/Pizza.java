@@ -18,13 +18,21 @@ public class Pizza implements MenuItem{
         this.toppings = new ArrayList<>();
     }
 
-
     private String name = "Custom";
 
     // constructor for signature pizzas
     public Pizza(String name, Size size, Crust crust) {
         this(size, crust);   // reuses the first constructor
         this.name = name;
+    }
+    // Lets other classes read the list (used by the signature pizza screen)
+    public List<Topping> getToppings() {
+        return toppings;
+    }
+
+    // removes one topping from the pizza
+    public void removeTopping(Topping t) {
+        toppings.remove(t);
     }
 
     // adds toppings - meat, cheese, reg topping, or sauce
@@ -36,6 +44,7 @@ public class Pizza implements MenuItem{
     public Size getSize() {
         return size;
     }
+
 
     // base price for the size, plus each topping
     @Override
@@ -65,4 +74,5 @@ public class Pizza implements MenuItem{
         }
         return sb.toString();
     }
+
 }

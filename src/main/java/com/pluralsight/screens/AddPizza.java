@@ -54,6 +54,12 @@ public class AddPizza {
         Crust crustType = new Crust(crust, stuffed);
         Pizza pizza = new Pizza(size, crustType);
 
+        askToppings(myScanner, pizza);
+
+        order.add(pizza);
+        System.out.println("pizza added");
+    }
+    static void askToppings(Scanner myScanner, Pizza pizza) {
         // add toppings
 
         addToppings(myScanner, pizza, "Select a meat:",
@@ -71,16 +77,11 @@ public class AddPizza {
 
         addToppings(myScanner, pizza, "Select a side:",
                 new String[]{"red pepper", "parmesan"}, "side");
-
-        order.add(pizza);
-        System.out.println("Pizza added.");
-
-        order.add(pizza);
-        System.out.println("pizza added");
     }
+
     // The loop. Keeps asking for toppings in one category until the customer picks 0.
-    private static void addToppings(Scanner myScanner, Pizza pizza,
-                                    String title, String[] options, String type) {
+    static void addToppings(Scanner myScanner, Pizza pizza, String title, String[] options, String type) {
+
         while (true) {
             // Print the menu from the array (1, 2, 3...)
             System.out.println(title);
