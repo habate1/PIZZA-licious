@@ -1,12 +1,8 @@
 package com.pluralsight;
 
-import com.pluralsight.models.Crust;
 import com.pluralsight.models.Order;
 import com.pluralsight.models.Pizza;
-import com.pluralsight.models.Size;
 import com.pluralsight.screens.OrderScreen;
-import com.pluralsight.toppings.Cheese;
-import com.pluralsight.toppings.Meat;
 
 import java.util.Scanner;
 
@@ -16,15 +12,16 @@ public class PizzaApp {
         Scanner myScanner = new Scanner(System.in);
         boolean running = true;
         while (running) {
+            // show home screen menu
             System.out.println("Would you like to create a new order?\n" +
                     "1 - New Order\n" +
                     "0 - Exit");
             int newOrder = myScanner.nextInt();
             if (newOrder == 0) {
-                running = false;
+                running = false; // exit loop
             }
             else if (newOrder == 1) {
-                Order order = new Order();
+                Order order = new Order(); // create order and show order menu screen
                 OrderScreen.show(myScanner, order);
             }
             else {
@@ -34,5 +31,4 @@ public class PizzaApp {
 
         }
     }
-
 }
