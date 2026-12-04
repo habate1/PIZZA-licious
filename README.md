@@ -133,4 +133,5 @@ Total: $39.50
 
 ### Class diagram
 
-<img width="5228" height="6032" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/b4476922-6371-4b48-9377-22c58a18b663" />
+<img width="4066" height="4006" alt="image" src="https://github.com/user-attachments/assets/bf6be188-9e2c-4a03-923a-38808da2a48e" />
+
