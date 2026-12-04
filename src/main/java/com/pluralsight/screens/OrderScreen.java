@@ -15,9 +15,9 @@ public class OrderScreen {
                     "0) Cancel Order - delete the order and go back to the home page");
             int orderOption = myScanner.nextInt();
             switch (orderOption) {
-                case 1 -> AddPizza.show(myScanner);
-                case 2 -> AddDrink.addDrinks(myScanner);
-                case 3 -> AddGarlicKnots.addGarlicKnots(myScanner);
+                case 1 -> AddPizza.show(myScanner, order);
+                case 2 -> AddDrink.show(myScanner, order);
+                case 3 -> AddGarlicKnots.show(myScanner, order);
                 case 4 -> Checkout.show(myScanner, order);
                 case 0 -> {
                     System.out.println("Order Cancelled.");

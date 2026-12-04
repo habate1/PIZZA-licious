@@ -83,7 +83,7 @@ public class AddPizza {
                 "4 - goat cheese\n" +
                 "5 - feta\n");
         int cheeseOptions = myScanner.nextInt();
-        String cheese;
+        String cheese = "";
         switch (cheeseOptions) {
             case 1 -> cheese = "mozzarella";
             case 2 -> cheese = "parmesan";

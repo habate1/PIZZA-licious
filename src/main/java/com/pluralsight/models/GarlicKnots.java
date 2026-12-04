@@ -5,7 +5,7 @@ public class GarlicKnots implements MenuItem {
     double price;
 
     // constructor saves the quantity from the AddGarlicKnots screen
-    public GarlicKnots(int quantity) {
+    public GarlicKnots() {
         this.quantity = quantity;
     }
 
